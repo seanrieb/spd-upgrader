@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spd-upgrader"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["pyusb>=1.2.1"]
+
+[project.scripts]
+spd-upgrader = "spd_upgrader.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["spd_upgrader*"]

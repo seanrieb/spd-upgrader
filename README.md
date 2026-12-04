@@ -1,7 +1,24 @@
 # SPD Upgrader
 
-Native Python research and firmware update utilities for the Siglent SPD3303X-E, targeting macOS on Apple Silicon. No Windows, VISA or vendor DLL required.
+Native Python tools for Siglent SPD3303X-E firmware research on macOS. No Windows, VISA or vendor DLL.
 
-Development status: protocol validated against a successful USB capture on hardware V3.0; ADS decoding is not yet solved. Do not program arbitrary decoded images. The initial release is offline capture validation and read-only USB discovery/identification.
+## Setup
 
-Original firmware, binary images, capture files and device identifiers must remain local and must not be committed.
+Install libusb with Homebrew if needed. In your project virtual environment:
+
+    python -m pip install -e .
+    python -m unittest discover -s tests -v
+    python -m spd_upgrader list
+    python -m spd_upgrader info
+
+Connect the instrument to macOS, not a virtual machine. Stop any other USB session first. The info command only sends *IDN? followed by LF.
+
+## Offline capture validation
+
+    python -m spd_upgrader capture local/remote_capture_success.jsonl -o local/firmware_decoded.bin
+
+The validator checks sequential blocks, packet checksums, matching positive acknowledgments, declared length and the reboot command. Output is created only after validation and will not overwrite an existing file.
+
+## Status
+
+Native transport is experimental and needs physical hardware testing. ADS decoding and programming are not implemented. See docs/protocol.md. Keep all vendor images, captures and serial numbers local; do not commit them.
